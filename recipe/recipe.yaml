@@ -1,39 +1,41 @@
-{% set name = "spqr" %}
-{% set version = "0.0.7" %}
+schema_version: 1
+
+context:
+  name: spqr
+  version: "0.0.7"
 
 package:
-  name: {{ name|lower }}
-  version: {{ version }}
+  name: ${{ name|lower }}
+  version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
   sha256: 8713ea89fb6e9c364ff5c6a387af9a7cb21a4e7cc27d1c969c606ec119672994
 
 build:
+  number: 2
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  script: ${{ PYTHON }} -m pip install . -vv
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - flit-core >=2,<4
     - pip
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
 
-test:
-  imports:
-    - SPQR
-  requires:
-    - pip
-    - python {{ python_min }}
-  commands:
-    - pip check
+tests:
+  - python:
+      imports:
+        - SPQR
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
-  home: https://pypi.org/project/SPQR/
-  summary: 'Roman numerals in your interpreter'
+  summary: Roman numerals in your interpreter
   description: |
     Still Partially Quompatible with Roman empire allow you to deals with numeral use a long time ago in the BF times
     (BF as Before Fortran). As you all know the necessity for quick iteration as for long been a goal in the scientific
@@ -42,7 +44,8 @@ about:
     made at the time of Neron, Ceasar, and all thoses guy you don't remember the name.
   license: MIT
   license_file: LICENSE
-  dev_url: https://github.com/carreau/SPQR
+  homepage: https://pypi.org/project/SPQR/
+  repository: https://github.com/carreau/SPQR
 
 extra:
   recipe-maintainers:
